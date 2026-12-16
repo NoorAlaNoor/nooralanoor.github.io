@@ -1,41 +1,147 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NoorAlaNoor</title>
+<meta name="description" content="NoorAlaNoor — Muslim apps for prayer, Quran and daily worship.">
 <meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Outfit:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfaf6;--ink:#1d2430;--muted:#5d6675;--line:#e3dfd2;--accent:#8a6a12;--card:#fff;--fill:#ffe98a}
-@media (prefers-color-scheme:dark){:root{--bg:#06182d;--ink:#e8edf5;--muted:#a3afc2;--line:#1d3350;--accent:#e2b94a;--card:#0c2340;--fill:#6b5410}}
+:root{--bg:#f7f3ea;--bg2:#efe8d8;--ink:#1d2430;--muted:#6a7180;--line:#e2d9c6;--card:#fffdf8;--gold:#a5801f;--gold2:#c9a344;--shadow:0 1px 2px rgba(29,36,48,.06),0 8px 24px rgba(29,36,48,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061424;--bg2:#0a1e36;--ink:#e9edf4;--muted:#9aa7bb;--line:#1b3250;--card:#0c2038;--gold:#e2b94a;--gold2:#f0d283;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
-main{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
-nav.langs{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.25rem}
-nav.langs a{padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}
-nav.langs a.on{border-color:var(--accent);color:var(--accent);font-weight:600}
-h1{font-size:1.65rem;line-height:1.25;margin:.25rem 0 .25rem}
-h2{font-size:1.1rem;margin:1.75rem 0 .4rem;color:var(--accent)}
-p.meta{color:var(--muted);margin:0 0 1rem;font-size:.92rem}
-section.lang{border-top:1px solid var(--line);padding-top:1.25rem;margin-top:1.25rem}
-section.lang:first-of-type{border-top:0;margin-top:0;padding-top:0}
-ul{padding-inline-start:1.3rem}li{margin:.3rem 0}
-a{color:var(--accent)}
-mark.fill{background:var(--fill);color:inherit;padding:0 .2em;border-radius:.2em}
-#draft{display:none;background:var(--fill);border-radius:.6rem;padding:.7rem .9rem;margin:0 0 1.25rem;font-size:.92rem}
-ul{list-style:none;padding:0}li{margin:.9rem 0;font-size:1.1rem}</style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(1200px 500px at 50% -120px,var(--bg2),transparent 70%),var(--bg)}
+[dir=rtl] body,[dir=rtl] .serif{font-family:Cairo,system-ui,sans-serif}
+.serif{font-family:Newsreader,Georgia,serif}
+main{max-width:58rem;margin:0 auto;padding:1.25rem 16px 3rem}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem}
+.mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#1d2c46,#0f1828);box-shadow:var(--shadow)}
+.mark svg{width:24px;height:24px}
+.brand b{font-size:1.15rem;letter-spacing:.2px}
+.brand small{display:block;color:var(--muted);font-size:.8rem;line-height:1.2}
+.langs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{all:unset;cursor:pointer;padding:.3rem .85rem;border-radius:999px;font-size:.85rem;color:var(--muted)}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.langs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{text-align:center;padding:3rem 0 2.25rem}
+.hero .ayah{display:block;text-align:center;font-family:Cairo,serif;color:var(--gold);font-size:1.05rem;margin:0 auto .6rem}
+.hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:0 0 .6rem;font-weight:600}
+.hero p{color:var(--muted);max-width:34rem;margin:0 auto}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:1rem}
+.app{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.1rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.9rem}
+.app .head{display:flex;gap:.85rem;align-items:center}
+.icon{width:58px;height:58px;border-radius:16px;flex:none;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.i-nm{background:radial-gradient(circle at 50% 40%,#2b3d63,#0b1424);color:#e2b94a}
+.i-ml{background:linear-gradient(150deg,#2f8f5b,#12583a);color:#f7e7a8}
+.i-nf{background:linear-gradient(150deg,#2a2416,#0e0c08);color:#e2b94a}
+.app h2{font-size:1.15rem;margin:0;line-height:1.25}
+.app .tag{color:var(--muted);font-size:.88rem;margin:.15rem 0 0}
+.app p.desc{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.status{align-self:flex-start;display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.3px;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.status.live{color:#1f7a4c;border-color:#bfe3cf;background:#eaf7f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .status.live{color:#7fd6a6;border-color:#1d4d36;background:#0c2a1e}}
+.links{display:flex;flex-wrap:wrap;gap:.4rem}
+.btn{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;font-size:.84rem;padding:.45rem .62rem;white-space:nowrap;border-radius:12px;border:1px solid var(--line);color:var(--ink);background:transparent}
+.btn:hover{border-color:var(--gold)}
+.btn.play{flex-basis:100%;justify-content:center;padding:.6rem;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn svg{width:15px;height:15px}
+.feat{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:.45rem;align-content:start}
+.feat li{position:relative;padding-inline-start:1.35rem;font-size:.9rem;line-height:1.45;color:var(--muted)}
+.feat li::before{content:"";position:absolute;inset-inline-start:0;top:.42em;width:.62rem;height:.62rem;border-radius:3px;transform:rotate(45deg);background:var(--gold);opacity:.85}
+footer{margin-top:2.75rem;padding-top:1.25rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between;color:var(--muted);font-size:.88rem}
+footer a{color:var(--gold)}
+[data-l]{display:none}
+html[lang=en] [data-l=en],html[lang=ar] [data-l=ar],html[lang=fr] [data-l=fr]{display:revert}
+</style>
 </head>
 <body>
 <main>
-<h1>NoorAlaNoor</h1>
-<p class="meta">نور على نور · Muslim apps</p>
-<h2>NoorMuslim</h2>
-<ul><li lang="en" dir="ltr"><a href="privacy-policy.html#en">Privacy Policy</a> · <a href="terms.html#en">Terms of Use</a></li><li lang="ar" dir="rtl"><a href="privacy-policy.html#ar">سياسة الخصوصية</a> · <a href="terms.html#ar">شروط الاستخدام</a></li><li lang="fr" dir="ltr"><a href="privacy-policy.html#fr">Politique de confidentialité</a> · <a href="terms.html#fr">Conditions d’utilisation</a></li></ul>
-<h2>MuLight</h2>
-<ul><li lang="en" dir="ltr"><a href="mulight/privacy.html#en">Privacy Policy</a> · <a href="mulight/terms.html#en">Terms of Use</a></li><li lang="ar" dir="rtl"><a href="mulight/privacy.html#ar">سياسة الخصوصية</a> · <a href="mulight/terms.html#ar">شروط الاستخدام</a></li><li lang="fr" dir="ltr"><a href="mulight/privacy.html#fr">Politique de confidentialité</a> · <a href="mulight/terms.html#fr">Conditions d’utilisation</a></li></ul>
-<h2>Noor Al-Furqan: Muslim Way</h2>
-<ul><li lang="en" dir="ltr"><a href="nooralfurqan/privacy.html#en">Privacy Policy</a> · <a href="nooralfurqan/terms.html#en">Terms of Use</a></li><li lang="ar" dir="rtl"><a href="nooralfurqan/privacy.html#ar">سياسة الخصوصية</a> · <a href="nooralfurqan/terms.html#ar">شروط الاستخدام</a></li><li lang="fr" dir="ltr"><a href="nooralfurqan/privacy.html#fr">Politique de confidentialité</a> · <a href="nooralfurqan/terms.html#fr">Conditions d’utilisation</a></li></ul>
-<p class="meta">Contact: <a href="mailto:darksilver20xx@gmail.com">darksilver20xx@gmail.com</a></p>
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4A7 7 0 0 1 15.5 3.5z" fill="#e2b94a"/><circle cx="17.5" cy="8" r="1.4" fill="#f0d283"/></svg></div>
+      <div><b>NoorAlaNoor</b><small>نور على نور</small></div>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-set="en" aria-pressed="true">EN</button>
+      <button data-set="ar" aria-pressed="false">عربي</button>
+      <button data-set="fr" aria-pressed="false">FR</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="ayah" dir="rtl" lang="ar">نُورٌ عَلَىٰ نُورٍ</p>
+    <h1 class="serif"><span data-l="en">Apps for prayer, Quran and daily worship</span><span data-l="ar">تطبيقات للصلاة والقرآن والعبادة اليومية</span><span data-l="fr">Des applications pour la prière, le Coran et l’adoration au quotidien</span></h1>
+    <p><span data-l="en">Made with care, free to use, and respectful of your privacy.</span><span data-l="ar">صُنعت بعناية، مجانية، وتحترم خصوصيتك.</span><span data-l="fr">Conçues avec soin, gratuites et respectueuses de votre vie privée.</span></p>
+  </section>
+
+  <section class="apps">
+    <article class="app">
+      <div class="head">
+        <img class="icon" src="img/noormuslim.png" width="58" height="58" alt="NoorMuslim logo">
+        <div><h2>NoorMuslim</h2><p class="tag"><span data-l="en">Prayer &amp; Quran</span><span data-l="ar">الصلاة والقرآن</span><span data-l="fr">Prière et Coran</span></p></div>
+      </div>
+      <span class="status live"><span data-l="en">On Google Play</span><span data-l="ar">على Google Play</span><span data-l="fr">Sur Google Play</span></span>
+      <ul class="feat"><li><span data-l="en">Prayer times with Adhan, 16 calculation methods and Hanafi Asr</span><span data-l="ar">مواقيت الصلاة مع الأذان، و16 طريقة حساب، والعصر الحنفي</span><span data-l="fr">Horaires de prière avec Adhan, 16 méthodes de calcul et Asr hanafite</span></li><li><span data-l="en">Per-prayer alerts, reminders, timetable, Friday and Ramadan views</span><span data-l="ar">تنبيه لكل صلاة، وتذكيرات، وجدول شهري، وعرض الجمعة ورمضان</span><span data-l="fr">Alertes par prière, rappels, calendrier, vues Vendredi et Ramadan</span></li><li><span data-l="en">Quran in verse and Mushaf view, 8 reciters, translations and Khatmah plan</span><span data-l="ar">القرآن بعرض الآيات والمصحف، و8 قرّاء، وترجمات، وخطة ختمة</span><span data-l="fr">Coran en versets et Mushaf, 8 récitateurs, traductions et plan de Khatma</span></li><li><span data-l="en">Six Hadith collections and the Forty Nawawi, with grades and search</span><span data-l="ar">كتب الحديث الستة والأربعون النووية، مع الدرجات والبحث</span><span data-l="fr">Six recueils de Hadiths et les Quarante de Nawawi, avec grades et recherche</span></li><li><span data-l="en">99 Names, duas, adhkar and a voice-counting tasbih</span><span data-l="ar">الأسماء الحسنى، والأدعية، والأذكار، وسبحة بالعدّ الصوتي</span><span data-l="fr">Les 99 Noms, douas, adhkar et tasbih à comptage vocal</span></li><li><span data-l="en">Qibla compass and map, nearby mosques</span><span data-l="ar">بوصلة وخريطة القبلة، والمساجد القريبة</span><span data-l="fr">Boussole et carte de la Qibla, mosquées proches</span></li><li><span data-l="en">Hijri calendar, Five Pillars guide and Zakat calculator</span><span data-l="ar">التقويم الهجري، ودليل أركان الإسلام، وحاسبة الزكاة</span><span data-l="fr">Calendrier hégirien, guide des cinq piliers et calcul de la Zakat</span></li><li><span data-l="en">Prayer tracker with stats and streaks, local weather</span><span data-l="ar">متتبّع الصلاة مع الإحصاءات والسلاسل، والطقس المحلي</span><span data-l="fr">Suivi des prières avec statistiques et séries, météo locale</span></li><li><span data-l="en">Home-screen widgets, 4 themes, no account needed</span><span data-l="ar">ودجات للشاشة الرئيسية، و4 سمات، دون حساب</span><span data-l="fr">Widgets d’écran d’accueil, 4 thèmes, sans compte</span></li></ul>
+      <div class="links">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=app.nooralanoor.noormuslim"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.5v17l14.5-8.5z"/></svg>Google Play</a>
+        <a class="btn" data-pp href="privacy-policy.html"><span data-l="en">Privacy</span><span data-l="ar">الخصوصية</span><span data-l="fr">Confidentialité</span></a>
+        <a class="btn" data-tm href="terms.html"><span data-l="en">Terms</span><span data-l="ar">الشروط</span><span data-l="fr">Conditions</span></a>
+      </div>
+    </article>
+
+    <article class="app">
+      <div class="head">
+        <img class="icon" src="img/mulight.png" width="58" height="58" alt="MuLight logo">
+        <div><h2>MuLight</h2><p class="tag"><span data-l="en">Adhan, Quran &amp; Hadith</span><span data-l="ar">الأذان والقرآن والحديث</span><span data-l="fr">Adhan, Coran et Hadith</span></p></div>
+      </div>
+      <span class="status live"><span data-l="en">On Google Play</span><span data-l="ar">على Google Play</span><span data-l="fr">Sur Google Play</span></span>
+      <ul class="feat"><li><span data-l="en">Prayer times and Adhan with a choice of voices and monthly timetable</span><span data-l="ar">مواقيت الصلاة والأذان مع اختيار الأصوات وجدول شهري</span><span data-l="fr">Horaires de prière et Adhan avec choix des voix et calendrier mensuel</span></li><li><span data-l="en">Prayer tracker with weekly view, history and make-up prayers</span><span data-l="ar">متتبّع الصلاة مع عرض أسبوعي وسجلّ وقضاء الفوائت</span><span data-l="fr">Suivi des prières : vue hebdo, historique et prières à rattraper</span></li><li><span data-l="en">Sunnah goals for Duha, Rawatib and Witr</span><span data-l="ar">أهداف السنن للضحى والرواتب والوتر</span><span data-l="fr">Objectifs Sunna pour Duha, Rawatib et Witr</span></li><li><span data-l="en">Quran: 114 surahs, translation, recitation and Khatmah plan</span><span data-l="ar">القرآن: 114 سورة، مع الترجمة والتلاوة وخطة الختمة</span><span data-l="fr">Coran : 114 sourates, traduction, récitation et plan de Khatma</span></li><li><span data-l="en">Hadith of the day, Bukhari, Muslim and more, by topic</span><span data-l="ar">حديث اليوم، والبخاري ومسلم وغيرهما، حسب الموضوع</span><span data-l="fr">Hadith du jour, Bukhari, Muslim et plus, par thème</span></li><li><span data-l="en">Morning and evening adhkar, duas and voice tasbih</span><span data-l="ar">أذكار الصباح والمساء، والأدعية، والسبحة الصوتية</span><span data-l="fr">Adhkar du matin et du soir, douas et tasbih vocal</span></li><li><span data-l="en">Qibla, nearby mosques and 99 Names with audio</span><span data-l="ar">القبلة، والمساجد القريبة، والأسماء الحسنى بالصوت</span><span data-l="fr">Qibla, mosquées proches et 99 Noms avec audio</span></li><li><span data-l="en">Hijri calendar, Five Pillars and Zakat calculators</span><span data-l="ar">التقويم الهجري، وأركان الإسلام، وحاسبات الزكاة</span><span data-l="fr">Calendrier hégirien, cinq piliers et calculs de Zakat</span></li><li><span data-l="en">Widgets, 4 themes, backup and restore</span><span data-l="ar">ودجات، و4 سمات، ونسخ احتياطي واستعادة</span><span data-l="fr">Widgets, 4 thèmes, sauvegarde et restauration</span></li></ul>
+      <div class="links">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=app.nooralanoor.mulight"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.5v17l14.5-8.5z"/></svg>Google Play</a>
+        <a class="btn" data-pp href="mulight/privacy.html"><span data-l="en">Privacy</span><span data-l="ar">الخصوصية</span><span data-l="fr">Confidentialité</span></a>
+        <a class="btn" data-tm href="mulight/terms.html"><span data-l="en">Terms</span><span data-l="ar">الشروط</span><span data-l="fr">Conditions</span></a>
+      </div>
+    </article>
+
+    <article class="app">
+      <div class="head">
+        <img class="icon" src="img/nooralfurqan.png" width="58" height="58" alt="Noor Al-Furqan logo">
+        <div><h2>Noor Al-Furqan</h2><p class="tag"><span data-l="en">Muslim Way</span><span data-l="ar">طريق المسلم</span><span data-l="fr">La voie musulmane</span></p></div>
+      </div>
+      <span class="status"><span data-l="en">Coming soon</span><span data-l="ar">قريبًا</span><span data-l="fr">Bientôt disponible</span></span>
+      <ul class="feat"><li><span data-l="en">Prayer times, Adhan, Nawafil times and voice reminders</span><span data-l="ar">مواقيت الصلاة والأذان وأوقات النوافل وتذكيرات صوتية</span><span data-l="fr">Horaires de prière, Adhan, horaires des Nawafil et rappels vocaux</span></li><li><span data-l="en">Quran with a clear Mushaf, Tajweed colours and top reciters</span><span data-l="ar">القرآن بمصحف واضح وألوان التجويد وكبار القرّاء</span><span data-l="fr">Coran avec Mushaf clair, couleurs du Tajwid et grands récitateurs</span></li><li><span data-l="en">Translations and tafsir offline, offline listening</span><span data-l="ar">ترجمات وتفسير دون إنترنت، واستماع دون إنترنت</span><span data-l="fr">Traductions et tafsir hors ligne, écoute hors ligne</span></li><li><span data-l="en">Learn Fiqh step by step: lessons, clear rulings and quizzes</span><span data-l="ar">تعلّم الفقه خطوة بخطوة: دروس وأحكام واضحة واختبارات</span><span data-l="fr">Apprendre le Fiqh pas à pas : leçons, règles claires et quiz</span></li><li><span data-l="en">Daily duas, Hadith and tasbih by voice</span><span data-l="ar">أدعية يومية وأحاديث وتسبيح بالصوت</span><span data-l="fr">Douas quotidiennes, Hadiths et tasbih vocal</span></li><li><span data-l="en">Qibla compass, nearby mosques and Zakat calculator</span><span data-l="ar">بوصلة القبلة والمساجد القريبة وحاسبة الزكاة</span><span data-l="fr">Boussole Qibla, mosquées proches et calcul de la Zakat</span></li><li><span data-l="en">Islamic calendar, upcoming events and home-screen widgets</span><span data-l="ar">التقويم الإسلامي والمناسبات القادمة وودجات الشاشة الرئيسية</span><span data-l="fr">Calendrier islamique, événements à venir et widgets</span></li><li><span data-l="en">Three themes — Ivory, Twilight, Zumurrud — in light and dark</span><span data-l="ar">ثلاث سمات — العاج، الشفق، الزمرّد — بالوضعين الفاتح والداكن</span><span data-l="fr">Trois thèmes — Ivoire, Crépuscule, Zumurrud — clair et sombre</span></li><li><span data-l="en">Customize fonts, text size and your Home layout with live preview</span><span data-l="ar">خصّص الخطوط وحجم النص وترتيب الرئيسية مع معاينة مباشرة</span><span data-l="fr">Personnalisez polices, taille du texte et accueil avec aperçu en direct</span></li><li><span data-l="en">Arabic, English and French</span><span data-l="ar">العربية والإنجليزية والفرنسية</span><span data-l="fr">Arabe, anglais et français</span></li></ul>
+      <div class="links">
+        <a class="btn" href="nooralfurqan/"><span data-l="en">About</span><span data-l="ar">عن التطبيق</span><span data-l="fr">À propos</span></a>
+        <a class="btn" data-pp href="nooralfurqan/privacy.html"><span data-l="en">Privacy</span><span data-l="ar">الخصوصية</span><span data-l="fr">Confidentialité</span></a>
+        <a class="btn" data-tm href="nooralfurqan/terms.html"><span data-l="en">Terms</span><span data-l="ar">الشروط</span><span data-l="fr">Conditions</span></a>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <span>© 2026 NoorAlaNoor</span>
+    <span><span data-l="en">Contact</span><span data-l="ar">تواصل</span><span data-l="fr">Contact</span>: <a href="mailto:darksilver20xx@gmail.com">darksilver20xx@gmail.com</a></span>
+  </footer>
 </main>
+<script>
+(function(){
+  var h=document.documentElement,b=document.querySelectorAll('.langs button');
+  function set(l){
+    h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+    b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===l)});
+    document.querySelectorAll('[data-pp],[data-tm]').forEach(function(a){a.hash=l});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  b.forEach(function(x){x.onclick=function(){set(x.dataset.set)}});
+  var s;try{s=localStorage.getItem('lang')}catch(e){}
+  var n=(navigator.language||'en').slice(0,2);
+  set(s||(['ar','fr'].indexOf(n)>-1?n:'en'));
+})();
+</script>
 </body>
 </html>
